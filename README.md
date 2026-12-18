@@ -11,6 +11,17 @@ An Android app that turns an old tablet into a locked-down photo frame. It was b
 - Kiosk mode: the frame is the home screen. It starts after a reboot and comes back after a crash.
 - Settings on the tablet, in a panel swiped in from the left edge.
 
+## Screenshots
+
+Taken on the emulator with plain test images in place of photos.
+
+| | |
+|---|---|
+| ![Birthday mode: confetti and a caption](docs/screens/caption-light-confetti.png) | ![Holiday mode: snow and a caption](docs/screens/caption-dark-snow.png) |
+| Birthday mode: confetti and a caption | Holiday mode: snow and a caption |
+| ![Settings panel with caption style](docs/screens/settings/caption-style.png) | ![Settings panel with two modes](docs/screens/settings/modes.png) |
+| Settings panel: slideshow, night and caption style | Settings panel: modes, one active now |
+
 ## Documents
 
 | File | For |
