@@ -17,8 +17,8 @@ Taken on the emulator with plain test images in place of photos.
 
 | | |
 |---|---|
-| ![Birthday mode: confetti and a caption](docs/screens/caption-light-confetti.png) | ![Holiday mode: snow and a caption](docs/screens/caption-dark-snow.png) |
-| Birthday mode: confetti and a caption | Holiday mode: snow and a caption |
+| ![Birthday mode: confetti and a caption](docs/screens/caption-light-confetti.png) | ![Christmas mode: snow and a handwritten caption](docs/screens/caption-dark-snow.png) |
+| Birthday mode: confetti and a caption | Christmas mode: snow, caption in the handwriting font |
 | ![Settings panel with caption style](docs/screens/settings/caption-style.png) | ![Settings panel with two modes](docs/screens/settings/modes.png) |
 | Settings panel: slideshow, night and caption style | Settings panel: modes, one active now |
 

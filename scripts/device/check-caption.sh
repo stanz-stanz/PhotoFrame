@@ -9,7 +9,7 @@
 #
 # Usage: scripts/device/check-caption.sh [snow|confetti]
 # With an effect, the screenshots also show it at high intensity, named
-# caption-<photo>-<effect>.png.
+# caption-<photo>-<effect>.png. Snow uses "Merry Christmas" in the handwriting font.
 # Set ANDROID_SERIAL when more than one device is attached.
 
 # shellcheck source=../lib/env.sh
@@ -18,6 +18,8 @@ source "$(dirname "${BASH_SOURCE[0]}")/../lib/env.sh"
 command -v ffmpeg >/dev/null || pf_die "ffmpeg not found (install ffmpeg)"
 pkg="$PF_PACKAGE_DEBUG"
 effect="${1:-none}"
+# Snow is the holiday look: a holiday greeting in the handwriting font.
+if [[ "$effect" == snow ]]; then caption="Merry Christmas"; font=cursive; else caption="Happy birthday, Sam"; font=sans; fi
 suffix="${1:+-$1}"
 uuid="$("$ADB" shell sm list-volumes public | tr -d '\r' | awk '$2 == "mounted" { print $3; exit }')"
 [[ -n "$uuid" ]] || pf_die "no mounted card"
@@ -32,8 +34,9 @@ work="$(mktemp -d)"
 cat >"$work/frame.json" <<EOF
 {
   "schemaVersion": 1,
+  "captionStyle": { "font": "$font" },
   "modes": [{ "name": "caption-check", "date": "$(date '+%m-%d')", "effect": "$effect", "intensity": "high",
-              "caption": "Happy birthday, Sam" }]
+              "caption": "$caption" }]
 }
 EOF
 
