@@ -17,3 +17,6 @@ local.properties
 
 # Python bytecode
 __pycache__/
+
+# Local tools, never published
+tools/
