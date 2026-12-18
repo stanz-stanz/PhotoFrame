@@ -1,0 +1,19 @@
+# Gradle and build output
+.gradle/
+build/
+.kotlin/
+
+# Machine-specific settings (sdk.dir)
+local.properties
+
+# Signing material never enters the repository (design D12)
+*.jks
+*.keystore
+
+# IDE and OS files
+.idea/
+*.iml
+.DS_Store
+
+# Python bytecode
+__pycache__/

@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://photoframe.local/frame.schema.json",
+  "title": "PhotoFrame/frame.json, schema version 1",
+  "description": "Configuration of the photo frame. The app's own validator (FrameConfigValidator in :core) is authoritative and also enforces the rules this schema can't express: an integer may be written with a fraction or exponent when its value is whole (30.0 and 3e1 both mean 30), night start must differ from end, and mode names must be unique. A \"$comment\" member is allowed in every object and ignored.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion"],
+  "properties": {
+    "$comment": { "description": "Free text for the reader; ignored by the app." },
+    "schemaVersion": {
+      "description": "Format version. This app reads version 1 only.",
+      "const": 1
+    },
+    "intervalSeconds": {
+      "description": "Seconds each photo is shown. Defaults to 30.",
+      "type": "integer",
+      "minimum": 5,
+      "maximum": 3600
+    },
+    "night": {
+      "description": "When the screen is off, in local time. May continue past midnight (start later than end). Start must differ from end. Leave out to keep the screen on.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "end"],
+      "properties": {
+        "$comment": { "description": "Ignored." },
+        "start": { "$ref": "#/$defs/time" },
+        "end": { "$ref": "#/$defs/time" }
+      }
+    },
+    "captionStyle": {
+      "description": "How every mode's caption looks. Leave out for the defaults.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "$comment": { "description": "Ignored." },
+        "backgroundOpacity": {
+          "description": "The dark band behind the caption, in percent: 0 is none, 100 is solid black. Defaults to 60.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "font": {
+          "description": "The caption's font. Defaults to sans.",
+          "enum": ["sans", "light", "condensed", "serif", "mono", "casual", "cursive"]
+        },
+        "textSize": {
+          "description": "The caption's text size in sp (Android's scaled pixels). Defaults to 34.",
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 72
+        }
+      }
+    },
+    "modes": {
+      "description": "Date-based modes, in priority-tie order: for equal priority the earlier mode wins. Names must be unique.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/mode" }
+    }
+  },
+  "$defs": {
+    "monthDay": {
+      "description": "A day of the year as MM-DD, recurring every year. 02-29 applies on 28 February in common years.",
+      "type": "string",
+      "pattern": "^((0[13578]|1[02])-(0[1-9]|[12][0-9]|3[01])|(0[469]|11)-(0[1-9]|[12][0-9]|30)|02-(0[1-9]|1[0-9]|2[0-9]))$"
+    },
+    "time": {
+      "description": "Local time as HH:mm, 00:00 to 23:59.",
+      "type": "string",
+      "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+    },
+    "nonBlank": {
+      "description": "A string with at least one non-space character.",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "range": {
+      "description": "Inclusive range from one MM-DD to another; may continue past 31 December.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "to"],
+      "properties": {
+        "$comment": { "description": "Ignored." },
+        "from": { "$ref": "#/$defs/monthDay" },
+        "to": { "$ref": "#/$defs/monthDay" }
+      }
+    },
+    "mode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "effect"],
+      "oneOf": [
+        { "required": ["date"], "not": { "required": ["range"] } },
+        { "required": ["range"], "not": { "required": ["date"] } }
+      ],
+      "properties": {
+        "$comment": { "description": "Ignored." },
+        "name": {
+          "description": "Shown on the maintenance screen and in logs. Unique in the file; not blank.",
+          "$ref": "#/$defs/nonBlank"
+        },
+        "date": {
+          "description": "One day each year. Use either date or range.",
+          "$ref": "#/$defs/monthDay"
+        },
+        "range": {
+          "description": "Days each year, both ends inclusive. Use either date or range.",
+          "$ref": "#/$defs/range"
+        },
+        "effect": {
+          "description": "Overlay effect while the mode is active.",
+          "enum": ["snow", "confetti", "none"]
+        },
+        "intensity": {
+          "description": "Strength of the effect. Defaults to medium.",
+          "enum": ["low", "medium", "high"]
+        },
+        "caption": {
+          "description": "Text shown over the photos while the mode is active. Leave out for no caption; not blank.",
+          "$ref": "#/$defs/nonBlank"
+        },
+        "priority": {
+          "description": "Higher wins when several modes apply. Defaults to 0.",
+          "type": "integer",
+          "minimum": -2147483648,
+          "maximum": 2147483647
+        },
+        "filter": {
+          "description": "Limits the photos while the mode is active. A photo matches if it has any of the keywords or was taken within any capture range. Leave out, or leave empty, for all photos.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "$comment": { "description": "Ignored." },
+            "keywords": {
+              "description": "Keywords from the photo metadata, including person names. Compared without regard to case or surrounding spaces.",
+              "type": "array",
+              "items": { "$ref": "#/$defs/nonBlank" }
+            },
+            "captureRanges": {
+              "description": "Capture-date ranges, matched in any year.",
+              "type": "array",
+              "items": { "$ref": "#/$defs/range" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

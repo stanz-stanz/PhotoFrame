@@ -1,0 +1,29 @@
+{
+  "$comment": "Example PhotoFrame/frame.json. Copy it to the PhotoFrame folder on the card and edit it. Only schemaVersion is required at the top level; each mode needs a name, an effect, and either date or range. intervalSeconds: seconds per photo, 5 to 3600 (default 30). night: screen off from start to end, local time HH:mm; it may run past midnight. modes: dates are MM-DD and recur every year; each mode has either date or range; effect is snow, confetti or none; intensity is low, medium (default) or high; the higher priority wins (default 0), and for equal priority the mode listed first. filter: a photo matches if it has any keyword or was taken within any capture range; if no photo matches, all photos are shown. The schema is frame.schema.json.",
+  "schemaVersion": 1,
+  "intervalSeconds": 20,
+  "night": { "start": "23:00", "end": "07:00" },
+  "modes": [
+    {
+      "$comment": "A birthday: one day, showing only photos tagged with Sam's name.",
+      "name": "Sam birthday",
+      "date": "03-14",
+      "effect": "confetti",
+      "intensity": "high",
+      "caption": "Happy birthday, Sam",
+      "priority": 20,
+      "filter": { "keywords": ["Sam"] }
+    },
+    {
+      "$comment": "Christmas: a range of days, showing photos tagged Christmas or taken in December of any year.",
+      "name": "Christmas",
+      "range": { "from": "12-01", "to": "12-26" },
+      "effect": "snow",
+      "priority": 10,
+      "filter": {
+        "keywords": ["Christmas"],
+        "captureRanges": [{ "from": "12-01", "to": "12-31" }]
+      }
+    }
+  ]
+}

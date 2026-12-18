@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Photo Frame</string>
+    <string name="no_card">Insert the photo card.</string>
+    <string name="indexing">Reading the photo card…</string>
+    <string name="permission_refused">The frame needs access to storage to read the photo card. Open the app again and allow it.</string>
+    <string name="config_errors">frame.json has errors: using defaults. See the maintenance screen.</string>
+    <string name="no_photos">No photos found. Put JPEG photos in the %1$s folder on the card.</string>
+</resources>

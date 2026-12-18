@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App icon: a picture frame with a mountain and sun. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="#FF5D4037"
+        android:pathData="M4,6h40v36h-40z" />
+    <path
+        android:fillColor="#FFBBDEFB"
+        android:pathData="M8,10h32v28h-32z" />
+    <path
+        android:fillColor="#FF388E3C"
+        android:pathData="M8,38l10,-14l8,10l5,-6l9,10z" />
+    <path
+        android:fillColor="#FFFBC02D"
+        android:pathData="M34,18m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0" />
+</vector>

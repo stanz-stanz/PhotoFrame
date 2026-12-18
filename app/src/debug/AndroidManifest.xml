@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application>
+        <!-- Debug only (design D10). DUMP is held by adb's shell, not by apps. -->
+        <receiver
+            android:name=".ClockShiftReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="local.photoframe.debug.SHIFT_CLOCK" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

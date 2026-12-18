@@ -1,0 +1,42 @@
+== slideshow: default interval, crossfade (no frame.json)
+      seconds between changes: 30 29 
+PASS  default interval: each photo stays about 30 s (30 29 )
+PASS  crossfade: blended frames seen between photos
+PASS  no blank frame in 451 samples
+== frame-config: valid file applied (intervalSeconds 20)
+      seconds between changes: 19 19 
+PASS  intervalSeconds 20 applied (19 19 )
+== frame-config: invalid file does not stop the frame; problems readable
+PASS  photos shown (blue) with the notice: frame.json has errors: using defaults. See the maintenance screen.
+      screenshot docs/screens/acceptance/config-invalid-notice.png
+PASS  config.rejected lists both problems: "problems":["$.intervalSeconds (line 1, column 42): must be from 5 to 3600, not 1","$.night.start (line 1, column 65): must be a time HH:mm from 00:00 to 23:59, not \"25:00\""]
+PASS  maintenance screen lists the problems
+PASS  not provisioned: maintenance says kiosk features are unavailable
+      screenshot docs/screens/acceptance/maintenance-problems.png
+== frame-config: corrected file clears the notice after re-inserting the card
+PASS  notice gone, photos shown (blue)
+      screenshot docs/screens/acceptance/config-corrected.png
+== photo-library and diagnostics: corrupt XMP and an undecodable photo
+PASS  corrupt XMP logged: 12-16 14:50:45.633 13204 13223 W PhotoFrame: {"ts":"2026-12-16T14:50:45.633+01:00","level":"warn","event":"photo.unreadable","fields":{"photo":"bad-xmp.jpg","reason":"malformed XMP: At line 1, column 36: unbound prefix"}}
+PASS  undecodable photo logged with path and error: 12-16 14:50:45.633 13204 13223 W PhotoFrame: {"ts":"2026-12-16T14:50:45.633+01:00","level":"warn","event":"photo.unreadable","fields":{"photo":"garbage.jpg","reason":"not a JPEG: no start-of-image marker"}}
+PASS  no keywords in photo.unreadable entries
+PASS  bad-xmp.jpg still indexed: "photos":4 photos
+== slideshow: a selection of one photo; ordinary touches
+PASS  taps and swipes: frame still focused, nothing opened
+PASS  one photo stayed on screen for 70 s
+PASS  no message or error on screen
+      screenshot docs/screens/acceptance/one-photo.png
+== photo-library: folder without photos
+PASS  message: No photos found. Put JPEG photos in the PhotoFrame/photos folder on the card.
+      screenshot docs/screens/acceptance/no-photos.png
+== overlay-effects: snow moves, new flakes at the top, and keeps going through a crossfade
+      near-white pixels in 12 shots over 2 photo changes: 620 660 664 700 692 740 764 796 776 796 840 864 
+PASS  snow moves between shots (3632 pixels changed)
+PASS  flakes in the top third after several seconds (340480 pixels)
+PASS  snow stays steady through the crossfades (min 620, max 864)
+      screenshot docs/screens/acceptance/snow-moving.png
+== overlay-effects: confetti
+PASS  confetti moves between shots (10016 pixels changed)
+      screenshot docs/screens/acceptance/confetti-moving.png
+
+ACCEPTANCE PASS
