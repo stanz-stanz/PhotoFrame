@@ -42,3 +42,7 @@ Requires the Android SDK (path in `local.properties`) and JDK 17.
 scripts/dev/check.sh            # unit tests, lint, style, device tests if a device is attached
 scripts/dev/build.sh release    # signed APK (key: INSTALL.md)
 ```
+
+## License
+
+GNU General Public License v3.0. See [LICENSE](LICENSE).
